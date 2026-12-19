@@ -15,6 +15,24 @@ DB_PATH = HERE / "kandydaci.db"
 REPORT = HERE / "raport_jakosci.md"
 
 
+def pl_num(x, nd=4) -> str:
+    if x is None:
+        return "—"
+    return f"{float(x):.{nd}f}".replace(".", ",")
+
+
+def opis_flagi(opis: str) -> str:
+    raw = (opis or "").strip()
+    low = raw.lower()
+    if "certyfikat" in low:
+        return "Rozbieżność między CV a opinią w sprawie certyfikatu."
+    if "wysoki poziom" in low or "zaprzecza" in low:
+        return "CV deklaruje wysoki poziom kompetencji, a opinia temu zaprzecza."
+    if "python" in low:
+        return "Konflikt deklarowanego poziomu Pythona między CV a opinią."
+    return raw
+
+
 def bucket(c: float) -> str:
     if c >= 0.75:
         return "pewne"
@@ -113,32 +131,58 @@ def write_report() -> Path:
     buckets = Counter(bucket(c) for c in confs)
     total = max(len(confs), 1)
     lines = [
-        "# Raport jakosci (cwiczenie 3)",
+        "# Raport jakości danych (ćwiczenie 3)",
         "",
-        "Ekstrakcje zrobil agent Cursor (bez lokalnego LLM). PDF: pdfplumber (kolumny + tabele). Korekcja: rapidfuzz. Baza: SQLite.",
+        "## Notatka metodyczna",
+        "",
+        "Ekstrakcję wykonał agent Cursor z wbudowanym modelem językowym. "
+        "Lokalnego modelu (Ollama) nie uruchamialiśmy ze względu na ograniczenia sprzętowe. "
+        "Odczyt PDF-ów wykonuje `pdfplumber` z podziałem na kolumny oraz z wyodrębnieniem tabel. "
+        "Korekcja opiera się na słowniku i bibliotece `rapidfuzz`. Wyniki zapisujemy w bazie SQLite.",
+        "",
+        "Pliki: `parse_pdfs.py` (PDF), `models.py` (Pydantic), `extract.py` (ekstrakcja i ponowienia), "
+        "`correct.py` (korekcja i konflikty), `save_db.py` (SQLite), `report.py` (ten raport), `run.py` (całość).",
         "",
         "## Metryki przed i po czyszczeniu",
-        f"- przed: kompletnosc={before.get('kompletnosc')} poprawnosc={before.get('poprawnosc_formatu')} spojnosc={before.get('spojnosc')} flagi={before.get('flagi')}",
-        f"- po: kompletnosc={after.get('kompletnosc')} poprawnosc={after.get('poprawnosc_formatu')} spojnosc={after.get('spojnosc')} flagi={after.get('flagi')}",
         "",
-        "## Confidence",
-        f"- pola z wartoscia: {len(confs)}",
+        "| Etap | Kompletność | Poprawność formatu | Spójność | Liczba flag |",
+        "|------|-------------|--------------------|----------|-------------|",
+        f"| przed korekcją | {pl_num(before.get('kompletnosc'))} | {pl_num(before.get('poprawnosc_formatu'))} | {pl_num(before.get('spojnosc'))} | {before.get('flagi')} |",
+        f"| po korekcji | {pl_num(after.get('kompletnosc'))} | {pl_num(after.get('poprawnosc_formatu'))} | {pl_num(after.get('spojnosc'))} | {after.get('flagi')} |",
+        "",
+        "Spadek spójności po korekcji wynika z wykrycia sprzeczności między CV a opiniami.",
+        "",
+        "## Rozkład pewności (confidence)",
+        "",
+        f"Spośród pól z wartością ({len(confs)}):",
+        "",
     ]
     for name in ("pewne", "umiarkowane", "niepewne"):
         n = buckets.get(name, 0)
-        lines.append(f"- {name}: {n} ({100 * n / total:.1f}%)")
-    lines += ["", f"## Flagi niespojnosci: {len(flags)}"]
+        lines.append(f"- {name}: **{n}** ({pl_num(100 * n / total, 1)}%)")
+    lines += ["", f"## Flagi niespójności ({len(flags)})", ""]
     for cid, fl in flags[:30]:
-        lines.append(f"- {cid} / {fl.get('cecha')}: {fl.get('opis')}")
-    lines += ["", "## HITL - do recznej weryfikacji"]
+        lines.append(f"- kandydat `{cid}`: {opis_flagi(fl.get('opis') or '')}")
+    lines += ["", "## Human-in-the-Loop — rekordy do ręcznej weryfikacji", "", "Poniższe cechy mają krótki cytat źródłowy, dlatego warto je sprawdzić ręcznie.", ""]
     for cid, pth, val, c, ev in hitl[:40]:
-        lines.append(f"- {cid} `{pth}` = `{val}` (conf={c:.2f}) - {str(ev)[:140]}")
+        lines.append(f"- kandydat `{cid}`, cecha `{pth}` = `{val}` (pewność {pl_num(c, 2)}) — cytat źródłowy: {str(ev)[:140]}")
     if DB_PATH.exists():
         conn = sqlite3.connect(DB_PATH)
-        lines += ["", "## SQLite"]
+        lines += ["", "## Stan bazy SQLite", ""]
         for t in ("kandydaci", "cechy", "opinie", "flagi"):
-            lines.append(f"- {t}: {conn.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]}")
+            n = conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+            lines.append(f"- `{t}`: {n}")
         conn.close()
+    lines += [
+        "",
+        "## Pliki wynikowe",
+        "",
+        "- `cwiczenie_3/data/raw/` — tekst wyciągnięty z PDF",
+        "- `cwiczenie_3/data/extracted/` — profile po ekstrakcji",
+        "- `cwiczenie_3/data/corrected/` — profile po korekcji",
+        "- `cwiczenie_3/kandydaci.db` — baza relacyjna",
+        "- `cwiczenie_3/raport_jakosci.md` — ten raport",
+    ]
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("raport:", REPORT)
     print("metryki przed:", before)

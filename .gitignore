@@ -25,9 +25,11 @@ venv/
 *~
 
 # Pipeline — artefakty generowane (duże)
-data/
-kandydaci.db
-kandydaci.db-*
+cwiczenie_3/data/
+cwiczenie_3/kandydaci.db
+cwiczenie_3/kandydaci.db-*
+cwiczenie_4/wyniki_rekomendacji.json
+cwiczenie_4/index/
 
 # Pełny zrzut PDF wszystkich zespołów (ciężki)
 Kandydaci_wszyscy/

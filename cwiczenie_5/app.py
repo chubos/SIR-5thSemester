@@ -171,7 +171,7 @@ elif view == "Zespol What-If":
 
 else:
     st.subheader("Human-in-the-Loop: confidence < 0.7")
-    rows = list_low_confidence(100)
+    rows = list_low_confidence(400)
     if not rows:
         st.info("Brak cech z confidence ponizej 0.7.")
     else:
@@ -180,16 +180,19 @@ else:
         rec = rows[choice]
         st.write(f"{rec['imie']} {rec['nazwisko']} — {rec['kat']}")
         st.write("Evidence:", rec["evidence"] or "brak danych")
-        new_val = st.text_input("Wartosc", value="" if rec["value"] is None else str(rec["value"]))
-        new_ev = st.text_area("Evidence", value=rec["evidence"] or "")
-        c1, c2 = st.columns(2)
-        if c1.button("Zatwierdz"):
+        with st.form("hitl_edit"):
+            new_val = st.text_input("Wartosc", value="" if rec["value"] is None else str(rec["value"]))
+            new_ev = st.text_area("Evidence", value=rec["evidence"] or "")
+            c1, c2 = st.columns(2)
+            do_approve = c1.form_submit_button("Zatwierdz")
+            do_save = c2.form_submit_button("Zapisz korekte")
+        if do_approve:
             save_feature(rec["id"], rec["path"], new_val or str(rec["value"]), True, new_ev)
             api.refresh_after_hitl([rec["id"]])
             st.session_state["rank_key"] = None
             st.success("Zapisano zatwierdzenie w SQLite.")
             st.rerun()
-        if c2.button("Zapisz korekte"):
+        if do_save:
             save_feature(rec["id"], rec["path"], new_val, False, new_ev)
             api.refresh_after_hitl([rec["id"]])
             st.session_state["rank_key"] = None

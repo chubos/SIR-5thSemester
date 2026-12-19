@@ -1,0 +1,741 @@
+{
+  "meta": {
+    "aplikacja": "http://localhost:8501",
+    "kandydaci": 393,
+    "ocena": "5.0"
+  },
+  "scenariusze": {
+    "ranking_rola_k": {
+      "rola": "Inżynier ROS",
+      "top5": [
+        {
+          "id": "060214",
+          "score": 7.0154
+        },
+        {
+          "id": "060503",
+          "score": 6.7546
+        },
+        {
+          "id": "070101",
+          "score": 6.7452
+        },
+        {
+          "id": "050402",
+          "score": 6.6906
+        },
+        {
+          "id": "060219",
+          "score": 6.5818
+        }
+      ],
+      "top10": [
+        {
+          "id": "060214",
+          "score": 7.0154
+        },
+        {
+          "id": "060503",
+          "score": 6.7546
+        },
+        {
+          "id": "070101",
+          "score": 6.7452
+        },
+        {
+          "id": "050402",
+          "score": 6.6906
+        },
+        {
+          "id": "060219",
+          "score": 6.5818
+        },
+        {
+          "id": "040201",
+          "score": 6.3429
+        },
+        {
+          "id": "050401",
+          "score": 6.044
+        },
+        {
+          "id": "060207",
+          "score": 5.4121
+        },
+        {
+          "id": "060113",
+          "score": 4.6398
+        },
+        {
+          "id": "040211",
+          "score": 2.5284
+        }
+      ],
+      "top5_jest_prefiksem_top10": true,
+      "brak_danych_dla_pustego_miasta": true
+    },
+    "ranking_wszystkie_role": {
+      "Inżynier ROS": [
+        {
+          "id": "060214",
+          "score": 7.0154,
+          "allowed": true
+        },
+        {
+          "id": "060503",
+          "score": 6.7546,
+          "allowed": true
+        },
+        {
+          "id": "070101",
+          "score": 6.7452,
+          "allowed": true
+        },
+        {
+          "id": "050402",
+          "score": 6.6906,
+          "allowed": true
+        },
+        {
+          "id": "060219",
+          "score": 6.5818,
+          "allowed": true
+        }
+      ],
+      "Konstruktor Mechanik": [
+        {
+          "id": "060404",
+          "score": 6.7757,
+          "allowed": true
+        },
+        {
+          "id": "060601",
+          "score": 6.5639,
+          "allowed": true
+        },
+        {
+          "id": "060608",
+          "score": 6.5639,
+          "allowed": true
+        },
+        {
+          "id": "060615",
+          "score": 6.5639,
+          "allowed": true
+        },
+        {
+          "id": "070702",
+          "score": 6.5639,
+          "allowed": true
+        }
+      ],
+      "Inżynier Safety / ISO 26262": [
+        {
+          "id": "050407",
+          "score": 7.0149,
+          "allowed": true
+        },
+        {
+          "id": "050408",
+          "score": 7.0149,
+          "allowed": true
+        },
+        {
+          "id": "060530",
+          "score": 5.0748,
+          "allowed": true
+        },
+        {
+          "id": "070515",
+          "score": 4.5621,
+          "allowed": true
+        },
+        {
+          "id": "050404",
+          "score": 1.3046,
+          "allowed": true
+        }
+      ],
+      "Inżynier Integracji i Testów Poligonowych": [
+        {
+          "id": "050412",
+          "score": 7.0149,
+          "allowed": true
+        },
+        {
+          "id": "050416",
+          "score": 6.9573,
+          "allowed": true
+        },
+        {
+          "id": "050404",
+          "score": 6.7551,
+          "allowed": true
+        },
+        {
+          "id": "050401",
+          "score": 6.3527,
+          "allowed": true
+        },
+        {
+          "id": "040407",
+          "score": 6.255,
+          "allowed": true
+        }
+      ],
+      "Architekt Systemowy Autonomii": [
+        {
+          "id": "050402",
+          "score": 6.6906,
+          "allowed": true
+        },
+        {
+          "id": "060214",
+          "score": 6.177,
+          "allowed": true
+        },
+        {
+          "id": "060602",
+          "score": 5.002,
+          "allowed": true
+        },
+        {
+          "id": "060616",
+          "score": 5.002,
+          "allowed": true
+        },
+        {
+          "id": "060219",
+          "score": 4.7379,
+          "allowed": true
+        }
+      ],
+      "Inżynier Systemów Wbudowanych": [
+        {
+          "id": "050416",
+          "score": 6.9667,
+          "allowed": true
+        },
+        {
+          "id": "070125",
+          "score": 6.7754,
+          "allowed": true
+        },
+        {
+          "id": "060205",
+          "score": 5.7495,
+          "allowed": true
+        },
+        {
+          "id": "070704",
+          "score": 2.4473,
+          "allowed": true
+        },
+        {
+          "id": "040509",
+          "score": 1.349,
+          "allowed": true
+        }
+      ]
+    },
+    "wagi_kategorii": {
+      "wagi": {
+        "dane_podstawowe": 1.0,
+        "wyksztalcenie": 1.0,
+        "kompetencje": 2.0,
+        "dyspozycyjnosc": 1.0,
+        "osobowosc": 1.0,
+        "zdrowie": 0.2,
+        "doswiadczenie": 1.0
+      },
+      "top10_przed": [
+        "060214",
+        "060503",
+        "070101",
+        "050402",
+        "060219",
+        "040201",
+        "050401",
+        "060207",
+        "060113",
+        "040211"
+      ],
+      "top10_po": [
+        "060214",
+        "060503",
+        "050402",
+        "070101",
+        "060219",
+        "040201",
+        "050401",
+        "060207",
+        "060113",
+        "040211"
+      ],
+      "kolejnosc_sie_zmienila": true
+    },
+    "filtr_must_have": {
+      "filtry": {
+        "ros2": true,
+        "sep": true
+      },
+      "liczba_w_widoku": 1,
+      "top": [
+        {
+          "id": "050416",
+          "ros2": 5,
+          "sep": true,
+          "ok": true
+        }
+      ],
+      "wszyscy_spelniaja": true
+    },
+    "zespol_6": {
+      "error": null,
+      "total_score": 41.4782,
+      "members": [
+        {
+          "rola": "Architekt Systemowy Autonomii",
+          "id": "050402",
+          "kandydat": "Marek Zieliński",
+          "score": 6.6906,
+          "przypiety": false
+        },
+        {
+          "rola": "Inżynier Integracji i Testów Poligonowych",
+          "id": "050412",
+          "kandydat": "Grzegorz Pawlak",
+          "score": 7.0149,
+          "przypiety": false
+        },
+        {
+          "rola": "Inżynier ROS",
+          "id": "060214",
+          "kandydat": "Daniel Przybylski",
+          "score": 7.0154,
+          "przypiety": false
+        },
+        {
+          "rola": "Inżynier Safety / ISO 26262",
+          "id": "050407",
+          "kandydat": "Magdalena Kamińska",
+          "score": 7.0149,
+          "przypiety": false
+        },
+        {
+          "rola": "Inżynier Systemów Wbudowanych",
+          "id": "050416",
+          "kandydat": "Robert Jankowski",
+          "score": 6.9667,
+          "przypiety": false
+        },
+        {
+          "rola": "Konstruktor Mechanik",
+          "id": "060404",
+          "kandydat": "Katarzyna Lewandowska",
+          "score": 6.7757,
+          "przypiety": false
+        }
+      ],
+      "liczba_osob": 6,
+      "unikalne_role": true,
+      "unikalni_kandydaci": true,
+      "pokrycie": {
+        "Computer Vision": true,
+        "LiDAR/SLAM": true,
+        "ROS2": true,
+        "Embedded": true,
+        "Mechanika": true,
+        "Safety ISO 26262": true
+      }
+    },
+    "whatif_przypiecie": {
+      "przypieto": {
+        "rola": "Inżynier ROS",
+        "id": "050402"
+      },
+      "przed": {
+        "error": null,
+        "total_score": 41.4782,
+        "members": [
+          {
+            "rola": "Architekt Systemowy Autonomii",
+            "id": "050402",
+            "kandydat": "Marek Zieliński",
+            "score": 6.6906,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Integracji i Testów Poligonowych",
+            "id": "050412",
+            "kandydat": "Grzegorz Pawlak",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier ROS",
+            "id": "060214",
+            "kandydat": "Daniel Przybylski",
+            "score": 7.0154,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Safety / ISO 26262",
+            "id": "050407",
+            "kandydat": "Magdalena Kamińska",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Systemów Wbudowanych",
+            "id": "050416",
+            "kandydat": "Robert Jankowski",
+            "score": 6.9667,
+            "przypiety": false
+          },
+          {
+            "rola": "Konstruktor Mechanik",
+            "id": "060404",
+            "kandydat": "Katarzyna Lewandowska",
+            "score": 6.7757,
+            "przypiety": false
+          }
+        ]
+      },
+      "po": {
+        "error": null,
+        "total_score": 40.6398,
+        "members": [
+          {
+            "rola": "Architekt Systemowy Autonomii",
+            "id": "060214",
+            "kandydat": "Daniel Przybylski",
+            "score": 6.177,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Integracji i Testów Poligonowych",
+            "id": "050412",
+            "kandydat": "Grzegorz Pawlak",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier ROS",
+            "id": "050402",
+            "kandydat": "Marek Zieliński",
+            "score": 6.6906,
+            "przypiety": true
+          },
+          {
+            "rola": "Inżynier Safety / ISO 26262",
+            "id": "050407",
+            "kandydat": "Magdalena Kamińska",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Systemów Wbudowanych",
+            "id": "050416",
+            "kandydat": "Robert Jankowski",
+            "score": 6.9667,
+            "przypiety": false
+          },
+          {
+            "rola": "Konstruktor Mechanik",
+            "id": "060404",
+            "kandydat": "Katarzyna Lewandowska",
+            "score": 6.7757,
+            "przypiety": false
+          }
+        ]
+      },
+      "kandydat_jest_na_roli": true,
+      "oznaczony_jako_przypiety": true,
+      "sklad_sie_zmienil": true
+    },
+    "whatif_wykluczenie": {
+      "wykluczono": "060214",
+      "przed": {
+        "error": null,
+        "total_score": 41.4782,
+        "members": [
+          {
+            "rola": "Architekt Systemowy Autonomii",
+            "id": "050402",
+            "kandydat": "Marek Zieliński",
+            "score": 6.6906,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Integracji i Testów Poligonowych",
+            "id": "050412",
+            "kandydat": "Grzegorz Pawlak",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier ROS",
+            "id": "060214",
+            "kandydat": "Daniel Przybylski",
+            "score": 7.0154,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Safety / ISO 26262",
+            "id": "050407",
+            "kandydat": "Magdalena Kamińska",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Systemów Wbudowanych",
+            "id": "050416",
+            "kandydat": "Robert Jankowski",
+            "score": 6.9667,
+            "przypiety": false
+          },
+          {
+            "rola": "Konstruktor Mechanik",
+            "id": "060404",
+            "kandydat": "Katarzyna Lewandowska",
+            "score": 6.7757,
+            "przypiety": false
+          }
+        ]
+      },
+      "po": {
+        "error": null,
+        "total_score": 41.2174,
+        "members": [
+          {
+            "rola": "Architekt Systemowy Autonomii",
+            "id": "050402",
+            "kandydat": "Marek Zieliński",
+            "score": 6.6906,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Integracji i Testów Poligonowych",
+            "id": "050412",
+            "kandydat": "Grzegorz Pawlak",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier ROS",
+            "id": "060503",
+            "kandydat": "Tomasz Wiśniewski",
+            "score": 6.7546,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Safety / ISO 26262",
+            "id": "050407",
+            "kandydat": "Magdalena Kamińska",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Systemów Wbudowanych",
+            "id": "050416",
+            "kandydat": "Robert Jankowski",
+            "score": 6.9667,
+            "przypiety": false
+          },
+          {
+            "rola": "Konstruktor Mechanik",
+            "id": "060404",
+            "kandydat": "Katarzyna Lewandowska",
+            "score": 6.7757,
+            "przypiety": false
+          }
+        ]
+      },
+      "wykluczony_nie_wchodzi": true,
+      "nadal_6_osob": true,
+      "sklad_sie_zmienil": true
+    },
+    "hitl": {
+      "rekord": {
+        "id": "060214",
+        "path": "kat7.lata_doswiadczenia_ogolne",
+        "confidence_przed": 0.55,
+        "wartosc_przed": 9.0,
+        "wartosc_po": "0"
+      },
+      "zapis": {
+        "value_json": "0",
+        "confidence": 0.85,
+        "evidence_ma_znacznik": true
+      },
+      "zespol_przed": {
+        "error": null,
+        "total_score": 41.4782,
+        "members": [
+          {
+            "rola": "Architekt Systemowy Autonomii",
+            "id": "050402",
+            "kandydat": "Marek Zieliński",
+            "score": 6.6906,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Integracji i Testów Poligonowych",
+            "id": "050412",
+            "kandydat": "Grzegorz Pawlak",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier ROS",
+            "id": "060214",
+            "kandydat": "Daniel Przybylski",
+            "score": 7.0154,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Safety / ISO 26262",
+            "id": "050407",
+            "kandydat": "Magdalena Kamińska",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Systemów Wbudowanych",
+            "id": "050416",
+            "kandydat": "Robert Jankowski",
+            "score": 6.9667,
+            "przypiety": false
+          },
+          {
+            "rola": "Konstruktor Mechanik",
+            "id": "060404",
+            "kandydat": "Katarzyna Lewandowska",
+            "score": 6.7757,
+            "przypiety": false
+          }
+        ]
+      },
+      "zespol_po": {
+        "error": null,
+        "total_score": 41.3527,
+        "members": [
+          {
+            "rola": "Architekt Systemowy Autonomii",
+            "id": "050402",
+            "kandydat": "Marek Zieliński",
+            "score": 6.8261,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Integracji i Testów Poligonowych",
+            "id": "050412",
+            "kandydat": "Grzegorz Pawlak",
+            "score": 7.0316,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier ROS",
+            "id": "060503",
+            "kandydat": "Tomasz Wiśniewski",
+            "score": 6.9021,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Safety / ISO 26262",
+            "id": "050407",
+            "kandydat": "Magdalena Kamińska",
+            "score": 7.0316,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Systemów Wbudowanych",
+            "id": "050416",
+            "kandydat": "Robert Jankowski",
+            "score": 6.9633,
+            "przypiety": false
+          },
+          {
+            "rola": "Konstruktor Mechanik",
+            "id": "060404",
+            "kandydat": "Katarzyna Lewandowska",
+            "score": 6.598,
+            "przypiety": false
+          }
+        ]
+      },
+      "sklad_zespolu_sie_zmienil": true,
+      "ranking_top10_sie_zmienil": true,
+      "zmienione_role": [
+        "Inżynier ROS",
+        "Konstruktor Mechanik",
+        "Inżynier Safety / ISO 26262",
+        "Inżynier Integracji i Testów Poligonowych",
+        "Architekt Systemowy Autonomii",
+        "Inżynier Systemów Wbudowanych"
+      ],
+      "przywrocono_baze": true,
+      "zespol_po_przywroceniu": {
+        "error": null,
+        "total_score": 41.4782,
+        "members": [
+          {
+            "rola": "Architekt Systemowy Autonomii",
+            "id": "050402",
+            "kandydat": "Marek Zieliński",
+            "score": 6.6906,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Integracji i Testów Poligonowych",
+            "id": "050412",
+            "kandydat": "Grzegorz Pawlak",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier ROS",
+            "id": "060214",
+            "kandydat": "Daniel Przybylski",
+            "score": 7.0154,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Safety / ISO 26262",
+            "id": "050407",
+            "kandydat": "Magdalena Kamińska",
+            "score": 7.0149,
+            "przypiety": false
+          },
+          {
+            "rola": "Inżynier Systemów Wbudowanych",
+            "id": "050416",
+            "kandydat": "Robert Jankowski",
+            "score": 6.9667,
+            "przypiety": false
+          },
+          {
+            "rola": "Konstruktor Mechanik",
+            "id": "060404",
+            "kandydat": "Katarzyna Lewandowska",
+            "score": 6.7757,
+            "przypiety": false
+          }
+        ]
+      },
+      "zespol_wrocil_do_stanu_poczatkowego": true
+    }
+  },
+  "czasy_s": {
+    "start_silnika": 1.594,
+    "ranking_top10": 0.0,
+    "ranking_6_rol": 0.0,
+    "przeliczenie_wag": 0.421,
+    "filtr_must_have": 0.38,
+    "optymalizacja_zespolu": 0.0072,
+    "whatif_przypiecie": 0.0055,
+    "whatif_wykluczenie": 0.0048,
+    "hitl_korekta_i_przeliczenie": 11.654
+  }
+}
